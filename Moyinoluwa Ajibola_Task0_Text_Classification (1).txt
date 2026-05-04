@@ -1,0 +1,47 @@
+TEXT CLASSIFICATION BENCHMARK — 20 Newsgroups Dataset
+================================================================================
+
+DATASET DETAILS
+----------------------------------------
+Training documents : 11314
+Test documents     : 7532
+Categories         : 20
+
+FULL RESULTS TABLE (sorted by Accuracy)
+--------------------------------------------------------------------------------
+Rank  Feature Extractor    Classifier                  Accuracy   Macro F1    Time(s)
+--------------------------------------------------------------------------------
+1     TF-IDF               Multinomial NB                0.7017     0.6777       0.03
+2     TF-IDF               Logistic Regression           0.6928     0.6816      12.72
+3     TF-IDF               SVM (LinearSVC)               0.6921     0.6811       2.43
+4     CountVectorizer      Multinomial NB                0.6547     0.6284       0.06
+5     CountVectorizer      Logistic Regression           0.6103     0.6026      14.24
+6     CountVectorizer      SVM (LinearSVC)               0.5864     0.5769       5.98
+7     Doc2Vec              Logistic Regression           0.5429     0.5323       3.77
+8     Word2Vec             SVM (LinearSVC)               0.5370     0.5087       6.69
+9     Word2Vec             Logistic Regression           0.5364     0.5229       5.96
+10    Doc2Vec              SVM (LinearSVC)               0.5271     0.4991       4.65
+11    CountVectorizer      Decision Tree                 0.3521     0.3955       2.42
+12    TF-IDF               Decision Tree                 0.3510     0.3936       4.24
+13    Word2Vec             Decision Tree                 0.2635     0.2619       3.27
+14    Doc2Vec              Decision Tree                 0.1840     0.1809       4.00
+
+ACCURACY PIVOT TABLE
+-----------------------------------------------------------------
+Feature Extractor    CountVectorizer  TF-IDF  Word2Vec  Doc2Vec
+Classifier                                                     
+Decision Tree                 0.3521  0.3510    0.2635   0.1840
+Logistic Regression           0.6103  0.6928    0.5364   0.5429
+Multinomial NB                0.6547  0.7017       NaN      NaN
+SVM (LinearSVC)               0.5864  0.6921    0.5370   0.5271
+
+BEST CONFIGURATION
+----------------------------------------
+  Feature Extractor : TF-IDF
+  Classifier        : Multinomial NB
+  Accuracy          : 0.7017 (70.17%)
+  Macro F1 Score    : 0.6777
+  Training Time     : 0.03 s
+
+NOTE: Multinomial NB is incompatible with Word2Vec/Doc2Vec embeddings
+      (those extractors produce real-valued vectors that can be negative).

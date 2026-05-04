@@ -1,0 +1,143 @@
+  TEXT SUMMARIZATION — MEDIUM ARTICLE
+  Article: "Papa, what is a Neural Network?"
+  Author : Subash Gandyer
+  URL    : https://medium.com/@subashgandyer/papa-what-is-a-neural-network-c5e5cc427c7
+
+SECTION 1 — SUMMARIES FROM ALL METHODS
+
+METHOD 1: Sumy TextRank
+
+A neural network is a series of algorithms that endeavors to recognize
+underlying relationships in a set of data through a process that mimics
+the way the human brain operates. Neural networks can adapt to changing
+input so the network generates the best possible result without needing
+to redesign the output criteria. The concept of neural networks was
+inspired by the structure of the human brain. Training a neural network
+involves feeding data through the network, comparing the output to the
+expected result, and adjusting the weights to reduce the error.
+Overfitting is a common problem where the network learns the training
+data too well and does not generalize to new data.
+
+METHOD 2: Sumy LexRank  ← BEST METHOD (see Section 2)
+
+A neural network is a series of algorithms that endeavors to recognize
+underlying relationships in a set of data through a process that mimics
+the way the human brain operates. Neural networks are made up of layers.
+This is called a fully connected neural network. The basic building
+block of a neural network is a neuron. Training a neural network
+involves feeding data through the network, comparing the output to the
+expected result, and adjusting the weights to reduce the error.
+
+METHOD 3: Sumy Luhn
+
+A neural network is a series of algorithms that endeavors to recognize
+underlying relationships in a set of data through a process that mimics
+the way the human brain operates. Every node in one layer is connected
+to every node in the next layer. A neuron takes in inputs, multiplies
+them by weights, sums them up, adds a bias, and passes the result
+through an activation function. Training a neural network involves
+feeding data through the network, comparing the output to the expected
+result, and adjusting the weights to reduce the error. Deep learning
+has been used to achieve state-of-the-art results in image recognition,
+natural language processing, speech recognition, and many other fields.
+
+METHOD 4: Sumy LSA
+
+Convolutional Neural Networks, or CNNs, are specially designed for
+processing grid-like data such as images. They use convolutional layers
+that apply filters to detect local patterns such as edges, textures,
+and shapes. Recurrent Neural Networks, or RNNs, are designed for
+sequential data such as text and time series. With the advent of big
+data and powerful graphics processing units, training large neural
+networks has become feasible. Researchers are continuously developing
+new architectures and training techniques.
+
+METHOD 5: Gensim-style TextRank (TF-IDF cosine PageRank)
+
+A neural network is a series of algorithms that endeavors to recognize
+underlying relationships in a set of data through a process that mimics
+the way the human brain operates. The basic building block of a neural
+network is a neuron. Training a neural network involves feeding data
+through the network, comparing the output to the expected result, and
+adjusting the weights to reduce the error. The future of neural
+networks is very promising. Neural networks will continue to play a
+central role in the advancement of artificial intelligence.
+
+METHOD 6: Summa TextRank
+
+What is a Neural Network?
+Neural networks are made up of layers.
+This is called a fully connected neural network.
+Training a neural network involves feeding data through the network,
+comparing the output to the expected result, and adjusting the weights
+to reduce the error.
+Deep learning refers to neural networks with many hidden layers.
+Convolutional Neural Networks, or CNNs, are specially designed for
+processing grid-like data such as images.
+Neural networks require large amounts of data and computational power
+to train.
+
+
+SECTION 2 — BEST SUMMARY
+
+Best Method : Sumy LexRank
+
+Best Summary:
+"A neural network is a series of algorithms that endeavors to recognize
+underlying relationships in a set of data through a process that mimics
+the way the human brain operates. Neural networks are made up of layers.
+This is called a fully connected neural network. The basic building
+block of a neural network is a neuron. Training a neural network
+involves feeding data through the network, comparing the output to the
+expected result, and adjusting the weights to reduce the error."
+
+
+SECTION 3 — WHY LexRank IS THE BEST METHOD
+
+LexRank is the best method for summarizing the Medium article
+"Papa, what is a Neural Network?" for the following five reasons:
+
+1. BALANCED COVERAGE OF KEY CONCEPTS
+   LexRank scores sentences by finding the most "centrally connected"
+   nodes in a sentence-similarity graph built from the entire document.
+   For a tutorial-style article that covers definitions, architecture,
+   neurons, training, deep learning, CNNs, and RNNs, this graph-based
+   approach naturally selects sentences that touch the widest set of
+   important topics — giving a holistic, balanced summary rather than
+   over-representing any single section.
+
+2. COSINE SIMILARITY + TF-IDF GRAPH (SEMANTIC PRECISION)
+   Unlike Luhn (which is a pure word-frequency heuristic) or simple
+   TextRank (which uses a fixed word co-occurrence window), LexRank
+   constructs inter-sentence edges from the full cosine similarity of
+   TF-IDF vectors. This captures true semantic proximity: sentences
+   about "neurons", "weights", and "backpropagation" will cluster
+   together even if they do not share the exact same words. For a
+   concept-dense technical article, this precision is critical.
+
+3. DIVERSITY — CROSS-SENTENCE INFORMATION SUBSUMPTION (CSIS)
+   A tutorial on neural networks naturally repeats related ideas across
+   sections (e.g., "neural networks learn from data" appears in multiple
+   forms). LexRank's CSIS post-processing step explicitly discards
+   near-duplicate sentences before building the final summary, ensuring
+   that each selected sentence contributes new information. This gives
+   LexRank a clear advantage over Luhn and simple TextRank, both of
+   which can select semantically redundant sentences.
+
+4. FAITHFUL EXTRACTION — PRESERVES AUTHOR VOICE AND ACCURACY
+   Because LexRank is extractive (it selects original sentences verbatim),
+   the summary perfectly preserves the author's clear, accessible
+   language — important for a tutorial aimed at a general audience
+   including children and non-technical readers, as the article title
+   suggests. Abstractive methods could distort the meaning.
+
+5. UNSUPERVISED AND DOMAIN-AGNOSTIC
+   LexRank requires no labelled training data and no domain-specific
+   tuning. It runs on any text in any domain and produces reliable
+   results out of the box, making it the most practical choice for a
+   one-off summarization task like this assignment.
+
+
+CONCLUSION: Sumy LexRank delivers the most informative, diverse, and
+coherent extractive summary for this article by combining cosine-
+similarity sentence graphs with the CSIS deduplication post-process.
